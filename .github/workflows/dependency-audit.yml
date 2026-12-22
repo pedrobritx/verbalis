@@ -1,0 +1,36 @@
+name: Dependency Audit
+
+on:
+  pull_request:
+    paths:
+      - '**/package.json'
+      - pnpm-lock.yaml
+      - .github/workflows/dependency-audit.yml
+  schedule:
+    - cron: '23 11 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pnpm-audit:
+    name: pnpm security audit (report only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+        with:
+          version: 9.15.9
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Report high and critical advisories
+        run: |
+          if pnpm audit --audit-level high; then
+            echo 'No high or critical advisories reported.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Audit reported high/critical advisories or could not complete; review the job log.' >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Audit is report-only while existing dependency findings are addressed."
+          fi
