@@ -15,7 +15,8 @@
   "ignore": ["src/vite-env.d.ts"],
   "ignoreBinaries": ["tauri"],
   "ignoreDependencies": [
-    "geist",
+    "@fontsource/geist",
+    "@fontsource/geist-mono",
     "dictionary-en",
     "dictionary-en-gb",
     "dictionary-pt",
