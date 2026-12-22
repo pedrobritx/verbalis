@@ -19,7 +19,7 @@ VERBALIS is a local-first, browser-native CAT (Computer-Assisted Translation) to
 | Fuzzy search | Fuse.js (TM) + MiniSearch (terminology)   | Different tools for different jobs                                                       |
 | Workers      | Comlink                                   | Makes Web Worker calls look like async functions                                         |
 | PWA          | vite-plugin-pwa (Workbox)                 | Offline support, installable                                                             |
-| Fonts        | Fontsource Geist / Mono                                 | Self-hosted, works fully offline                                                         |
+| Fonts        | Fontsource Geist / Mono                   | Self-hosted, works fully offline                                                         |
 
 ## Key Folder Map
 
