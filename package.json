@@ -1,4 +1,5 @@
 {
+  "packageManager": "pnpm@9.15.9",
   "name": "verbalis",
   "private": true,
   "version": "0.0.1",
